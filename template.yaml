@@ -1,0 +1,24 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Resources:
+  WebBucket:
+    Type: AWS::S3::Bucket
+
+  CatalogoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/catalogo/
+      Handler: app.handler
+      Runtime: python3.12
+      Role: !Sub arn:aws:iam::${AWS::AccountId}:role/LabRole
+      Events:
+        Listar:
+          Type: HttpApi
+          Properties:
+            Path: /productos
+            Method: GET
+
+Outputs:
+  ApiUrl:
+    Value: !Sub https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com
