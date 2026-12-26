@@ -19,6 +19,17 @@ Resources:
             Path: /productos
             Method: GET
 
+  ColaErrores:
+    Type: AWS::SQS::Queue
+
+  ColaPedidos:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 60
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt ColaErrores.Arn
+        maxReceiveCount: 3
+
 Outputs:
   ApiUrl:
     Value: !Sub https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com
