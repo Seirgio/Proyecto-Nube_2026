@@ -1,0 +1,375 @@
+{
+  "Productos": [
+    {
+      "PutRequest": {
+        "Item": {
+          "producto_id": {
+            "S": "camiseta-001"
+          },
+          "nombre": {
+            "S": "Camiseta básica"
+          },
+          "descripcion": {
+            "S": "Camiseta de algodón"
+          },
+          "precio": {
+            "N": "19.99"
+          },
+          "imagen": {
+            "S": "img/camiseta-001.jpg"
+          },
+          "variantes": {
+            "M": {
+              "negro#M": {
+                "M": {
+                  "color": {
+                    "S": "negro"
+                  },
+                  "talla": {
+                    "S": "M"
+                  },
+                  "stock": {
+                    "N": "8"
+                  }
+                }
+              },
+              "negro#L": {
+                "M": {
+                  "color": {
+                    "S": "negro"
+                  },
+                  "talla": {
+                    "S": "L"
+                  },
+                  "stock": {
+                    "N": "6"
+                  }
+                }
+              },
+              "blanco#M": {
+                "M": {
+                  "color": {
+                    "S": "blanco"
+                  },
+                  "talla": {
+                    "S": "M"
+                  },
+                  "stock": {
+                    "N": "10"
+                  }
+                }
+              },
+              "blanco#L": {
+                "M": {
+                  "color": {
+                    "S": "blanco"
+                  },
+                  "talla": {
+                    "S": "L"
+                  },
+                  "stock": {
+                    "N": "5"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "producto_id": {
+            "S": "camiseta-002"
+          },
+          "nombre": {
+            "S": "Camiseta estampada"
+          },
+          "descripcion": {
+            "S": "Camiseta de algodón con estampado frontal"
+          },
+          "precio": {
+            "N": "24.99"
+          },
+          "imagen": {
+            "S": "img/camiseta-002.jpg"
+          },
+          "variantes": {
+            "M": {
+              "azul#S": {
+                "M": {
+                  "color": {
+                    "S": "azul"
+                  },
+                  "talla": {
+                    "S": "S"
+                  },
+                  "stock": {
+                    "N": "4"
+                  }
+                }
+              },
+              "azul#M": {
+                "M": {
+                  "color": {
+                    "S": "azul"
+                  },
+                  "talla": {
+                    "S": "M"
+                  },
+                  "stock": {
+                    "N": "7"
+                  }
+                }
+              },
+              "rojo#M": {
+                "M": {
+                  "color": {
+                    "S": "rojo"
+                  },
+                  "talla": {
+                    "S": "M"
+                  },
+                  "stock": {
+                    "N": "1"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "producto_id": {
+            "S": "sudadera-001"
+          },
+          "nombre": {
+            "S": "Sudadera con capucha"
+          },
+          "descripcion": {
+            "S": "Sudadera de algodón con interior afelpado"
+          },
+          "precio": {
+            "N": "39.99"
+          },
+          "imagen": {
+            "S": "img/sudadera-001.jpg"
+          },
+          "variantes": {
+            "M": {
+              "gris#M": {
+                "M": {
+                  "color": {
+                    "S": "gris"
+                  },
+                  "talla": {
+                    "S": "M"
+                  },
+                  "stock": {
+                    "N": "5"
+                  }
+                }
+              },
+              "gris#L": {
+                "M": {
+                  "color": {
+                    "S": "gris"
+                  },
+                  "talla": {
+                    "S": "L"
+                  },
+                  "stock": {
+                    "N": "3"
+                  }
+                }
+              },
+              "negro#L": {
+                "M": {
+                  "color": {
+                    "S": "negro"
+                  },
+                  "talla": {
+                    "S": "L"
+                  },
+                  "stock": {
+                    "N": "0"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "producto_id": {
+            "S": "pantalon-001"
+          },
+          "nombre": {
+            "S": "Pantalón vaquero"
+          },
+          "descripcion": {
+            "S": "Pantalón vaquero de corte recto"
+          },
+          "precio": {
+            "N": "44.95"
+          },
+          "imagen": {
+            "S": "img/pantalon-001.jpg"
+          },
+          "variantes": {
+            "M": {
+              "azul#40": {
+                "M": {
+                  "color": {
+                    "S": "azul"
+                  },
+                  "talla": {
+                    "S": "40"
+                  },
+                  "stock": {
+                    "N": "6"
+                  }
+                }
+              },
+              "azul#42": {
+                "M": {
+                  "color": {
+                    "S": "azul"
+                  },
+                  "talla": {
+                    "S": "42"
+                  },
+                  "stock": {
+                    "N": "4"
+                  }
+                }
+              },
+              "negro#42": {
+                "M": {
+                  "color": {
+                    "S": "negro"
+                  },
+                  "talla": {
+                    "S": "42"
+                  },
+                  "stock": {
+                    "N": "2"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "producto_id": {
+            "S": "chaqueta-001"
+          },
+          "nombre": {
+            "S": "Chaqueta ligera"
+          },
+          "descripcion": {
+            "S": "Chaqueta impermeable para entretiempo"
+          },
+          "precio": {
+            "N": "59.90"
+          },
+          "imagen": {
+            "S": "img/chaqueta-001.jpg"
+          },
+          "variantes": {
+            "M": {
+              "verde#M": {
+                "M": {
+                  "color": {
+                    "S": "verde"
+                  },
+                  "talla": {
+                    "S": "M"
+                  },
+                  "stock": {
+                    "N": "3"
+                  }
+                }
+              },
+              "verde#L": {
+                "M": {
+                  "color": {
+                    "S": "verde"
+                  },
+                  "talla": {
+                    "S": "L"
+                  },
+                  "stock": {
+                    "N": "2"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "producto_id": {
+            "S": "gorra-001"
+          },
+          "nombre": {
+            "S": "Gorra"
+          },
+          "descripcion": {
+            "S": "Gorra ajustable de algodón"
+          },
+          "precio": {
+            "N": "14.50"
+          },
+          "imagen": {
+            "S": "img/gorra-001.jpg"
+          },
+          "variantes": {
+            "M": {
+              "negro#única": {
+                "M": {
+                  "color": {
+                    "S": "negro"
+                  },
+                  "talla": {
+                    "S": "única"
+                  },
+                  "stock": {
+                    "N": "12"
+                  }
+                }
+              },
+              "beige#única": {
+                "M": {
+                  "color": {
+                    "S": "beige"
+                  },
+                  "talla": {
+                    "S": "única"
+                  },
+                  "stock": {
+                    "N": "9"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
