@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#eefaf4"/>
+  <path d="M140 80 L170 60 L230 60 L260 80 L290 110 L260 140 L250 130 L250 240 L150 240 L150 130 L140 140 L110 110 Z" fill="#22b573"/>
+  <text x="200" y="175" font-family="Arial" font-size="20" fill="#ffffff" text-anchor="middle">Oversize</text>
+</svg>

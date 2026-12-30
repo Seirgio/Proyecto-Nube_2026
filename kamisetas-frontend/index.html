@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<script>
+    if (localStorage.getItem('kamisetas_tema') === 'oscuro') {
+      document.documentElement.classList.add('tema-oscuro');
+    }
+  </script>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kamisetas — Tienda de camisetas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <div class="barra-promo">
+    <span id="texto-promo-rotativo">Envío gratis en pedidos superiores a 40 €</span>
+  </div>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-inner">
+      <a href="#" class="logo">KAMI<span>SETAS</span></a>
+      <nav class="nav">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="cabecera-acciones">
+        <button id="btn-tema" class="btn-icono" title="Cambiar tema">
+          <svg id="icono-tema" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button id="abrir-favoritos" class="btn-icono" title="Favoritos">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span id="contador-favoritos" class="badge-fav">0</span>
+        </button>
+        <button id="abrir-carrito" class="btn-carrito">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Carrito <span id="contador-carrito" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="contenedor hero-inner">
+      <div class="hero-texto">
+        <span class="etiqueta">Colección 2026</span>
+        <h1>Camisetas que <em>hablan por ti</em></h1>
+        <p>Algodón orgánico, cortes modernos y ediciones limitadas. Diseñadas para durar y destacar.</p>
+        <div class="hero-botones">
+          <a href="#catalogo" class="btn-primario">Ver catálogo</a>
+          <a href="#nosotros" class="btn-secundario">Saber más</a>
+        </div>
+        <div class="hero-datos">
+          <div><strong>+2.500</strong><span>clientes felices</span></div>
+          <div><strong>4,9★</strong><span>valoración media</span></div>
+          <div><strong>24/48h</strong><span>envío exprés</span></div>
+        </div>
+      </div>
+      <div class="hero-arte">
+        <div class="tarjeta-flotante tf1">🌱 100% algodón</div>
+        <div class="tarjeta-flotante tf2">🚚 Envío 24h</div>
+        <div class="circulo c1"></div>
+        <div class="circulo c2"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner-coleccion">
+    <div class="contenedor banner-inner">
+      <div class="banner-texto">
+        <span class="etiqueta oscura">Edición limitada</span>
+        <h2>Nueva colección <em>Nocturna</em></h2>
+        <p>Unidades numeradas, tejido premium y acabados mate. Solo hasta agotar existencias.</p>
+        <a href="#catalogo" class="btn-primario claro">Explorar colección</a>
+      </div>
+      <div class="banner-arte">
+        <img src="imagenes/camiseta6.svg" alt="Camiseta Nocturna">
+      </div>
+    </div>
+  </section>
+
+  <main class="contenedor" id="catalogo">
+    <div class="seccion-cabecera">
+      <div>
+        <h2>Nuestras camisetas</h2>
+        <p>Elige tu talla y añádelas al carrito</p>
+      </div>
+      <div class="catalogo-controles">
+        <input type="search" id="buscador" placeholder="Buscar camiseta..." class="buscador">
+        <select id="ordenar" class="ordenar">
+          <option value="relevancia">Relevancia</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+          <option value="nombre-asc">Nombre A–Z</option>
+          <option value="valoracion">Mejor valorados</option>
+        </select>
+      </div>
+    </div>
+    <div class="filtros">
+      <button class="filtro activo" data-categoria="todas">Todas</button>
+      <button class="filtro" data-categoria="Esenciales">Esenciales</button>
+      <button class="filtro" data-categoria="Streetwear">Streetwear</button>
+      <button class="filtro" data-categoria="Colección 2026">2026</button>
+      <button class="filtro" data-categoria="Edición Limitada">Limitada</button>
+    </div>
+    <div id="rejilla-productos"></div>
+  </main>
+  <!-- Reseñas de clientes -->
+  <section class="resenas">
+    <div class="contenedor">
+      <div class="seccion-cabecera centrada">
+        <div>
+          <h2>Lo que dicen nuestros clientes</h2>
+          <p>Más de 2.500 pedidos entregados con una valoración media de 4,9★</p>
+        </div>
+      </div>
+
+      <div class="resenas-carrusel">
+        <button class="resenas-flecha" id="resenas-prev" aria-label="Anterior">‹</button>
+        <div class="resenas-track" id="resenas-track">
+          <div class="resena">
+            <div class="resena-estrellas">★★★★★</div>
+            <p>"Calidad brutal. La camiseta Nocturna es aún mejor en persona. Repetiré seguro."</p>
+            <div class="resena-autor"><span class="avatar">LM</span><div><strong>Laura M.</strong><span>Madrid</span></div></div>
+          </div>
+          <div class="resena">
+            <div class="resena-estrellas">★★★★★</div>
+            <p>"Pedí el viernes y me llegó el sábado. Envío rapidísimo y todo perfecto."</p>
+            <div class="resena-autor"><span class="avatar">JR</span><div><strong>Javier R.</strong><span>Barcelona</span></div></div>
+          </div>
+          <div class="resena">
+            <div class="resena-estrellas">★★★★☆</div>
+            <p>"El algodón se nota de calidad. La talla M me quedó perfecta."</p>
+            <div class="resena-autor"><span class="avatar">CP</span><div><strong>Carmen P.</strong><span>Valencia</span></div></div>
+          </div>
+          <div class="resena">
+            <div class="resena-estrellas">★★★★★</div>
+            <p>"Me encanta que sean ediciones limitadas. El diseño es muy original."</p>
+            <div class="resena-autor"><span class="avatar">DS</span><div><strong>Diego S.</strong><span>Sevilla</span></div></div>
+          </div>
+        </div>
+        <button class="resenas-flecha" id="resenas-next" aria-label="Siguiente">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner newsletter -->
+  <section class="newsletter">
+    <div class="contenedor newsletter-inner">
+      <div>
+        <h2>¿Te avisamos de las nuevas colecciones?</h2>
+        <p>Suscríbete y consigue un 5% extra en tu próxima compra.</p>
+      </div>
+      <form class="newsletter-form" id="form-newsletter">
+        <input type="email" id="email-newsletter" placeholder="tu@correo.com" required>
+        <button type="submit" class="btn-primario">Suscribirme</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="nosotros" id="nosotros">
+    <div class="contenedor">
+      <div class="seccion-cabecera centrada">
+        <div>
+          <h2>¿Por qué Kamisetas?</h2>
+          <p>Calidad, rapidez y diseño en cada pedido</p>
+        </div>
+      </div>
+
+      <div class="ventajas-lista">
+        <div class="ventaja-fila revelar">
+          <div class="ventaja-media">
+            <img src="imagenes/algodon.jpg" alt="Algodón orgánico">
+          </div>
+          <div class="ventaja-info">
+            <span class="ventaja-num">01</span>
+            <h3>Algodón orgánico</h3>
+            <p>Suaves, transpirables y respetuosas con el planeta. Tejidos certificados de origen sostenible.</p>
+          </div>
+        </div>
+
+        <div class="ventaja-fila revelar invertida">
+          <div class="ventaja-media">
+            <img src="imagenes/send1.jpg" alt="Envío exprés">
+          </div>
+          <div class="ventaja-info">
+            <span class="ventaja-num">02</span>
+            <h3>Envío exprés</h3>
+            <p>Entrega en 24/48 h en toda la península. Seguimiento en tiempo real de tu pedido.</p>
+          </div>
+        </div>
+
+        <div class="ventaja-fila revelar">
+          <div class="ventaja-media">
+            <img src="imagenes/design.jpg" alt="Diseño propio">
+          </div>
+          <div class="ventaja-info">
+            <span class="ventaja-num">03</span>
+            <h3>Diseño propio</h3>
+            <p>Colecciones limitadas creadas por nuestro equipo. Sin intermediarios, directamente de nosotros a ti.</p>
+          </div>
+        </div>
+
+        <div class="ventaja-fila revelar invertida">
+          <div class="ventaja-media">
+            <img src="imagenes/devolucion.jpg" alt="Devolución fácil">
+          </div>
+          <div class="ventaja-info">
+            <span class="ventaja-num">04</span>
+            <h3>Devolución fácil</h3>
+            <p>30 días para cambiar o devolver sin preguntas. Proceso 100% online y gratuito.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <footer class="pie" id="contacto">
+    <div class="contenedor pie-inner">
+      <div>
+        <div class="logo">KAMI<span>SETAS</span></div>
+        <p>Tienda online de camisetas de diseño propio.</p>
+
+        <div class="pagos">
+          <span>Pago seguro con:</span>
+          <div class="pagos-iconos">
+            <svg width="38" height="24" viewBox="0 0 38 24" aria-label="Visa"><rect width="38" height="24" rx="4" fill="#1a1f71"/><text x="19" y="16" font-family="Arial" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">VISA</text></svg>
+            <svg width="38" height="24" viewBox="0 0 38 24" aria-label="Mastercard"><rect width="38" height="24" rx="4" fill="#000"/><circle cx="15" cy="12" r="7" fill="#eb001b"/><circle cx="23" cy="12" r="7" fill="#f79e1b" opacity=".9"/></svg>
+            <svg width="38" height="24" viewBox="0 0 38 24" aria-label="PayPal"><rect width="38" height="24" rx="4" fill="#003087"/><text x="19" y="16" font-family="Arial" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">PayPal</text></svg>
+            <svg width="38" height="24" viewBox="0 0 38 24" aria-label="Bizum"><rect width="38" height="24" rx="4" fill="#00a3e0"/><text x="19" y="16" font-family="Arial" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">Bizum</text></svg>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4>Ayuda</h4>
+        <a href="#" data-modal="guia-tallas">Guía de tallas</a>
+        <a href="#" data-modal="envios">Envíos</a>
+        <a href="#" data-modal="devoluciones">Devoluciones</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#" data-modal="aviso-legal">Aviso legal</a>
+        <a href="#" data-modal="privacidad">Privacidad</a>
+        <a href="#" data-modal="cookies">Cookies</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="mailto:hola@kamisetas.es">hola@kamisetas.es</a>
+        <a href="#">@kamisetas</a>
+      </div>
+    </div>
+
+    <div class="contenedor copy">
+      <p>© 2026 Kamisetas · Proyecto de Sistemas y Servicios en la Nube</p>
+    </div>
+  </footer>
+
+  <!-- Fondo y panel del carrito -->
+  <div id="fondo-carrito" class="fondo-carrito"></div>
+
+  <aside id="panel-carrito" class="panel-carrito">
+        <div class="panel-cabecera">
+      <h2>Tu carrito <span id="titulo-carrito-count">(0)</span></h2>
+      <button id="cerrar-carrito" class="btn-cerrar">✕</button>
+    </div>
+
+    <div class="envio-progreso">
+      <p id="texto-envio">Añade productos para calcular el envío</p>
+      <div class="barra"><div id="barra-envio"></div></div>
+    </div>
+
+    <ul id="lista-carrito" class="lista-carrito"></ul>
+
+    
+
+    <div class="panel-pie">
+      <div class="cupon">
+        <input type="text" id="input-cupon" placeholder="Código promocional">
+        <button id="btn-cupon">Aplicar</button>
+      </div>
+      <p id="mensaje-cupon" class="mensaje-cupon"></p>
+      <div class="resumen-linea"><span>Subtotal</span><span id="subtotal-carrito">0,00 €</span></div>
+      <div class="resumen-linea" id="linea-descuento" style="display:none"><span>Descuento</span><span id="descuento-carrito">-0,00 €</span></div>
+      <div class="resumen-linea"><span>Envío</span><span id="envio-carrito">0,00 €</span></div>
+      <p id="total-carrito" class="total-carrito">Total: 0,00 €</p>
+      <button id="boton-confirmar" class="btn-primario btn-bloque">Confirmar pedido</button>
+    </div>
+  </aside>
+
+    <!-- Panel de favoritos -->
+  <div id="fondo-favoritos" class="fondo-carrito"></div>
+
+  <aside id="panel-favoritos" class="panel-carrito panel-favoritos">
+    <div class="panel-cabecera">
+      <h2>Tus favoritos</h2>
+      <button id="cerrar-favoritos" class="btn-cerrar">✕</button>
+    </div>
+
+    <ul id="lista-favoritos" class="lista-carrito"></ul>
+  </aside>
+
+  <!-- Modal de confirmación -->
+  <div id="modal-confirmacion" class="modal-fondo">
+    <div class="modal">
+      <div class="modal-icono">✓</div>
+      <h2>¡Pedido confirmado!</h2>
+      <p id="modal-numero" class="modal-numero"></p>
+      <p id="modal-resumen" class="modal-resumen"></p>
+      <p class="modal-nota">Hemos enviado una confirmación a tu correo.</p>
+      <button id="cerrar-modal" class="btn-primario btn-bloque">Seguir comprando</button>
+    </div>
+  </div>
+
+    <!-- Modal de checkout (datos del cliente) -->
+  <div id="modal-checkout" class="modal-fondo">
+    <div class="modal modal-checkout">
+      <button id="cerrar-checkout" class="modal-cerrar">✕</button>
+      <h2>Finalizar compra</h2>
+      <p class="checkout-sub">Introduce tus datos para completar el pedido</p>
+
+      <form id="form-checkout" class="form-checkout">
+        <label>Nombre completo
+          <input type="text" id="checkout-nombre" required placeholder="Tu nombre">
+        </label>
+        <label>Correo electrónico
+          <input type="email" id="checkout-email" required placeholder="tu@correo.com">
+        </label>
+        <label>Dirección de envío
+          <input type="text" id="checkout-direccion" required placeholder="Calle, número, ciudad">
+        </label>
+
+        <p id="checkout-total" class="checkout-total"></p>
+        <button type="submit" class="btn-primario btn-bloque">Pagar y confirmar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Popup de código promocional -->
+  <div id="popup-promo" class="popup-fondo">
+    <div class="popup">
+      <button id="cerrar-popup" class="popup-cerrar">✕</button>
+      <div class="popup-badge">OFERTA ESPECIAL</div>
+      <h2>10% de descuento</h2>
+      <p>Usa este código en tu primer pedido y ahorra en toda tu compra.</p>
+      <div class="popup-codigo">
+        <span id="codigo-promo">KAMI10</span>
+        <button id="copiar-codigo">Copiar</button>
+      </div>
+      <label class="popup-check">
+        <input type="checkbox" id="no-mostrar-popup"> No volver a mostrar
+      </label>
+    </div>
+  </div>
+
+  <!-- Modal quick-view de producto -->
+  <div id="modal-producto" class="modal-fondo">
+    <div class="modal modal-producto">
+      <button id="cerrar-modal-producto" class="modal-cerrar">✕</button>
+      <div id="quick-view-contenido" class="quick-view-contenido"></div>
+    </div>
+  </div>
+
+  <!-- Modal de información (footer) -->
+  <div id="modal-info" class="modal-fondo">
+    <div class="modal modal-info">
+      <button id="cerrar-modal-info" class="modal-cerrar">✕</button>
+      <div id="modal-info-contenido"></div>
+    </div>
+  </div>
+
+  <!-- Toast de notificación -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Botón volver arriba -->
+  <button id="volver-arriba" class="volver-arriba" title="Volver arriba">↑</button>
+
+  <script src="js/datos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
