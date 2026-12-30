@@ -5,19 +5,96 @@ Resources:
   WebBucket:
     Type: AWS::S3::Bucket
 
+  TablaProductos:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: Productos
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: producto_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: producto_id
+          KeyType: HASH
+
+  TablaPedidos:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: Pedidos
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pedido_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pedido_id
+          KeyType: HASH
+
   CatalogoFunction:
     Type: AWS::Serverless::Function
     Properties:
       CodeUri: backend/catalogo/
       Handler: app.handler
       Runtime: python3.12
+      Timeout: 10
       Role: !Sub arn:aws:iam::${AWS::AccountId}:role/LabRole
+      Environment:
+        Variables:
+          TABLA_PRODUCTOS: !Ref TablaProductos
       Events:
         Listar:
           Type: HttpApi
           Properties:
             Path: /productos
             Method: GET
+        Ver:
+          Type: HttpApi
+          Properties:
+            Path: /productos/{id}
+            Method: GET
+
+  PedidosFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/pedidos/
+      Handler: app.handler
+      Runtime: python3.12
+      Timeout: 10
+      Role: !Sub arn:aws:iam::${AWS::AccountId}:role/LabRole
+      Environment:
+        Variables:
+          TABLA_PRODUCTOS: !Ref TablaProductos
+          TABLA_PEDIDOS: !Ref TablaPedidos
+          COLA_URL: !Ref ColaPedidos
+      Events:
+        Crear:
+          Type: HttpApi
+          Properties:
+            Path: /pedidos
+            Method: POST
+        Consultar:
+          Type: HttpApi
+          Properties:
+            Path: /pedidos/{id}
+            Method: GET
+
+  ProcesarFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/procesar/
+      Handler: app.handler
+      Runtime: python3.12
+      Timeout: 10
+      Role: !Sub arn:aws:iam::${AWS::AccountId}:role/LabRole
+      Environment:
+        Variables:
+          TABLA_PRODUCTOS: !Ref TablaProductos
+          TABLA_PEDIDOS: !Ref TablaPedidos
+      Events:
+        Cola:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt ColaPedidos.Arn
+            BatchSize: 1
 
   ColaErrores:
     Type: AWS::SQS::Queue
