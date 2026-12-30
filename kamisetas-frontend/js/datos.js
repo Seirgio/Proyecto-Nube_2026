@@ -12,7 +12,6 @@ const PRODUCTOS = [
     descripcion: "Camiseta de corte clásico en algodón orgánico. Un básico imprescindible para cualquier armario."
   },
   {
-    
     id: 2,
     nombre: "Camiseta Estampada",
     categoria: "Colección 2026",
